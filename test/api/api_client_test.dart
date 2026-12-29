@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:app/api/api_client.dart';
 import 'package:app/api/api_exceptions.dart';
+import 'package:app/models/abuse_check.dart';
 import 'package:app/models/message_intent.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -481,6 +482,47 @@ void main() {
     });
   });
 
+  group('checkMessage', () {
+    test('needs no sign-in and decodes what the check found', () async {
+      when(
+        () => httpClient.post(
+          Uri.parse('http://localhost:8000/messages/check'),
+          headers: any(named: 'headers'),
+          body: any(named: 'body'),
+        ),
+      ).thenAnswer(
+        (_) async => jsonResponse({
+          'outcome': 'warn',
+          'message': 'Would you like to change it?',
+          'flagged': ['You are vile.'],
+        }, 200),
+      );
+
+      final check = await client.checkMessage(
+        intent: MessageIntent.own,
+        topics: ['custom'],
+        subject: 'Subject',
+        body: 'You are vile.',
+        senderName: 'Sam Resident',
+      );
+
+      expect(
+        check,
+        const AbuseCheck(
+          outcome: AbuseOutcome.warn,
+          message: 'Would you like to change it?',
+          flagged: ['You are vile.'],
+        ),
+      );
+    });
+
+    test('an email with nothing wrong has no message', () {
+      final check = AbuseCheck.fromJson(const {'outcome': 'ok', 'message': null, 'flagged': <String>[]});
+
+      expect(check, const AbuseCheck(outcome: AbuseOutcome.ok));
+    });
+  });
+
   group('createMessage', () {
     test('requires auth: throws UnauthenticatedException without a token, no network call', () async {
       expect(
@@ -566,6 +608,7 @@ void main() {
         'subject': 'Subject',
         'body': 'Body',
         'sender_name': 'Sam Resident',
+        'warning_accepted': false,
       });
     });
 

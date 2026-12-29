@@ -20,7 +20,7 @@ of email, one per email: about **issues**, in the resident's **own words**, or f
 
 - **Everything up to Review is wired to the live backend** (`GET /topics`, `POST /topics/compose`,
   `GET /campaigns`, `POST /campaigns/{id}/compose`, `GET /councils`, `GET /councils/{id}/leas`,
-  `POST /places/search`) via
+  `POST /places/search`, `POST /messages/check`) via
   Riverpod — real issues, campaigns, councils and areas, and real recipient names and parties on
   Review (never an email address — that stays server-side until a draft actually exists).
 - The **home screen** opens with a green gradient hero (the headline "Email your local councillors in minutes" and
@@ -59,6 +59,12 @@ of email, one per email: about **issues**, in the resident's **own words**, or f
   all of it is shown on Review.
 - Text left in `[[double square brackets]]` is flagged and blocks Continue: it is a placeholder the
   author of the content still has to fill in, and the API refuses it.
+- **Continue checks the text for abuse and threats** on all three writing screens (`lib/widgets/check_and_continue.dart`),
+  by asking `POST /messages/check`; a line above the button says so. Fair text goes on to the council list. A warning
+  quotes the sentence it is about and offers "Edit my message" or "Keep it as it is"; a threat of violence can only be
+  edited, and the dialog gives the contact address for when the check is wrong. Keeping a warned message is remembered
+  (`Draft.warningAccepted`), through the sign-in page too, until the text or the name changes. If the server cannot be
+  reached, the resident stays on the screen and can press Continue again.
 - The **Council picker** lists all 31 councils with an always-visible scrollbar and a **search box** (it
   ignores case and fadas, and matches every word typed, so "dun lao" finds Dún Laoghaire-Rathdown). A list
   that merely scrolls gave no sign that there was more below the first ten. It shows the total ("31
@@ -76,7 +82,8 @@ of email, one per email: about **issues**, in the resident's **own words**, or f
   send-only permission (it cannot read mail or contacts), the message is sent as soon as they connect, they
   get a copy and replies come to their inbox, and which accounts work.
 - A **429** ("already sent today") says when they can send again, in their own time zone ("after 14:32
-  tomorrow"), using the `available_at` time the API returns.
+  tomorrow"), using the `available_at` time the API returns. If another message of theirs is still being sent there
+  is no such time, and the API's own words are shown.
 - The **result screen**, for a sent message, says who it went to ("Sent to 6 councillors", each with their
   party; never an email address) and where the copy and any replies go ("A copy has been sent to
   you@example.com, and any replies will come to that inbox."). A message is only `sent` when every councillor
@@ -313,5 +320,6 @@ flutter analyze
 
 ## Backend
 
-The API this app talks to lives in the sibling [`CBA`](../CBA) repo — see its README for setup, the OAuth
+The API this app talks to lives in the sibling [`CBA`](../CBA) repo — see its README for setup (it needs the abuse
+model's files before it will start), the OAuth
 app registration steps (Google Cloud Console / Microsoft Entra), and the full API contract.

@@ -24,9 +24,7 @@ const _testRecipientLea = Lea(
   id: 'manual-test-recipient',
   name: 'Manual Test Recipient (dev)',
   council: 'Test Fixture',
-  councillors: [
-    CouncillorPreview(name: 'Test inboxes — see seed_manual_test_lea.py', party: '—'),
-  ],
+  councillors: [CouncillorPreview(name: 'Test inboxes — see seed_manual_test_lea.py', party: '—')],
 );
 
 class DraftNotifier extends Notifier<Draft> {
@@ -105,6 +103,7 @@ class DraftNotifier extends Notifier<Draft> {
         composedSubject: composed.subject,
         composedBody: composed.body,
         revision: state.revision + 1,
+        warningAccepted: false,
       );
       return null;
     } on NetworkException {
@@ -136,6 +135,7 @@ class DraftNotifier extends Notifier<Draft> {
         composedSubject: composed.subject,
         composedBody: composed.body,
         revision: state.revision + 1,
+        warningAccepted: false,
       );
       return null;
     } on NetworkException {
@@ -148,15 +148,20 @@ class DraftNotifier extends Notifier<Draft> {
   }
 
   void setSenderName(String name) {
-    state = state.copyWith(senderName: name);
+    state = state.copyWith(senderName: name, warningAccepted: false);
   }
 
   void setSubject(String subject) {
-    state = state.copyWith(subject: subject);
+    state = state.copyWith(subject: subject, warningAccepted: false);
   }
 
   void setBody(String body) {
-    state = state.copyWith(body: body);
+    state = state.copyWith(body: body, warningAccepted: false);
+  }
+
+  /// The resident was warned about the text as it is now, and is keeping it.
+  void acceptWarning() {
+    state = state.copyWith(warningAccepted: true);
   }
 
   /// No text and no footer: what the form shows before there is anything to write.
@@ -168,17 +173,14 @@ class DraftNotifier extends Notifier<Draft> {
       composedSubject: '',
       composedBody: '',
       revision: draft.revision + 1,
+      warningAccepted: false,
     );
   }
 
   /// Nothing chosen and no text: the start of any kind of email.
   Draft _withoutContent(Draft draft) {
-    return _withoutText(draft).copyWith(
-      issues: const [],
-      clearStyle: true,
-      clearCampaign: true,
-      templateVariants: const {},
-    );
+    return _withoutText(draft)
+        .copyWith(issues: const [], clearStyle: true, clearCampaign: true, templateVariants: const {});
   }
 
   /// Every "start over" path ends here (the banner's Start over, Result's

@@ -43,6 +43,7 @@ class Draft extends Equatable {
     this.composedSubject = '',
     this.composedBody = '',
     this.revision = 0,
+    this.warningAccepted = false,
   });
 
   final Council? council;
@@ -87,6 +88,10 @@ class Draft extends Equatable {
   /// to refill them.
   final int revision;
 
+  /// The abuse check questioned this text and the resident chose to keep it.
+  /// Any change to the text or the name takes it back, so new text is checked.
+  final bool warningAccepted;
+
   Draft copyWith({
     Council? council,
     bool clearLea = false,
@@ -106,6 +111,7 @@ class Draft extends Equatable {
     String? composedSubject,
     String? composedBody,
     int? revision,
+    bool? warningAccepted,
   }) {
     return Draft(
       council: council ?? this.council,
@@ -122,6 +128,7 @@ class Draft extends Equatable {
       composedSubject: composedSubject ?? this.composedSubject,
       composedBody: composedBody ?? this.composedBody,
       revision: revision ?? this.revision,
+      warningAccepted: warningAccepted ?? this.warningAccepted,
     );
   }
 
@@ -206,6 +213,7 @@ class Draft extends Equatable {
     composedSubject,
     composedBody,
     revision,
+    warningAccepted,
   ];
 }
 

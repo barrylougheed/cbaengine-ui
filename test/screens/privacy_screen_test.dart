@@ -27,6 +27,10 @@ void main() {
     // The place search sends what they type to the server: say what happens to it.
     expect(text, contains('Finding your area'));
     expect(text, contains('not stored'));
+    // The text is read by the abuse check: say where, what is kept, and who to ask.
+    expect(text, contains('Checking for abuse'));
+    expect(text, contains('does not store or log it'));
+    expect(text, contains('have a person look at it'));
     // The consent is given by pressing Review's button, so it names it.
     expect(text, contains('Connect email and send'));
     expect(text, isNot(contains('"Continue"')));

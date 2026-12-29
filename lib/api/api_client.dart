@@ -8,6 +8,7 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 
+import '../models/abuse_check.dart';
 import '../models/campaign_summary.dart';
 import '../models/composed_topics.dart';
 import '../models/council.dart';
@@ -83,10 +84,7 @@ class ApiClient {
 
   /// The email for a campaign. [variants] (campaign id -> variant id) keeps a
   /// variant already shown; otherwise the server picks one at random.
-  Future<ComposedTopics> composeCampaign({
-    required String campaignId,
-    Map<String, String> variants = const {},
-  }) async {
+  Future<ComposedTopics> composeCampaign({required String campaignId, Map<String, String> variants = const {}}) async {
     final response = await _postPublic(
       _uri('/campaigns/$campaignId/compose'),
       jsonBody: jsonEncode({'variants': variants}),
@@ -125,6 +123,33 @@ class ApiClient {
     );
   }
 
+  /// Asks the server whether the text the resident wrote is abusive. Public (no
+  /// sign-in) and needs no area: it is asked as soon as they finish writing. The
+  /// server reads the text and keeps nothing of it.
+  Future<AbuseCheck> checkMessage({
+    required MessageIntent intent,
+    required List<String> topics,
+    required String subject,
+    required String body,
+    required String senderName,
+    Map<String, String> templateVariants = const {},
+  }) async {
+    final response = await _postPublic(
+      _uri('/messages/check'),
+      jsonBody: jsonEncode({
+        'intent': intent.apiValue,
+        'topics': topics,
+        'template_variants': templateVariants,
+        'subject': subject,
+        'body': body,
+        'sender_name': senderName,
+      }),
+    );
+    return _decode(response, (json) => AbuseCheck.fromJson(json as Map<String, dynamic>));
+  }
+
+  /// [warningAccepted]: the abuse check questioned this text and the resident
+  /// chose to keep it. Without it the server refuses doubtful text.
   Future<MessageRecord> createMessage({
     required String localElectoralArea,
     required MessageIntent intent,
@@ -133,6 +158,7 @@ class ApiClient {
     required String body,
     required String senderName,
     Map<String, String> templateVariants = const {},
+    bool warningAccepted = false,
   }) async {
     final response = await _postAuthed(
       _uri('/messages'),
@@ -144,6 +170,7 @@ class ApiClient {
         'subject': subject,
         'body': body,
         'sender_name': senderName,
+        'warning_accepted': warningAccepted,
       }),
     );
     return _decode(response, (json) => MessageRecord.fromJson(json as Map<String, dynamic>));

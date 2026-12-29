@@ -83,6 +83,7 @@ class _ConnectEmailScreenState extends ConsumerState<ConnectEmailScreen> {
             senderName: draft.senderName.trim(),
             subject: draft.subject,
             body: draft.body,
+            warningAccepted: draft.warningAccepted,
             savedAt: DateTime.now().toUtc(),
           ),
         );
@@ -143,6 +144,7 @@ class _ConnectEmailScreenState extends ConsumerState<ConnectEmailScreen> {
           body: persisted.body,
           senderName: persisted.senderName,
           templateVariants: persisted.templateVariants,
+          warningAccepted: persisted.warningAccepted,
         );
     await storage.clear();
 

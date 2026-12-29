@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../providers/draft/draft_notifier.dart';
 import '../theme/app_theme.dart';
 import '../widgets/app_header.dart';
+import '../widgets/check_and_continue.dart';
 import '../widgets/email_editor.dart';
 import '../widgets/step_page.dart';
 
@@ -26,10 +26,7 @@ class CampaignEmailScreen extends ConsumerWidget {
     return StepPage(
       step: 1,
       label: 'Write your message',
-      action: FilledButton(
-        onPressed: draft.isContentReady ? () => context.push('/council') : null,
-        child: const Text('Continue'),
-      ),
+      action: const CheckAndContinue(),
       children: [
         Card(
           margin: EdgeInsets.zero,

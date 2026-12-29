@@ -22,6 +22,7 @@ class MessageFlowNotifier extends Notifier<MessageFlowState> {
     required String body,
     required String senderName,
     Map<String, String> templateVariants = const {},
+    bool warningAccepted = false,
   }) async {
     final apiClient = ref.read(apiClientProvider);
     try {
@@ -34,6 +35,7 @@ class MessageFlowNotifier extends Notifier<MessageFlowState> {
         body: body,
         senderName: senderName,
         templateVariants: templateVariants,
+        warningAccepted: warningAccepted,
       );
 
       state = const MessageFlowConfirming();

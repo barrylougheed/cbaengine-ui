@@ -25,6 +25,7 @@ class PersistedDraft extends Equatable {
     this.senderName = '',
     this.subject = '',
     this.body = '',
+    this.warningAccepted = false,
     required this.savedAt,
   });
 
@@ -45,6 +46,9 @@ class PersistedDraft extends Equatable {
   final String senderName;
   final String subject;
   final String body;
+
+  /// See Draft.warningAccepted: the server refuses doubtful text without it.
+  final bool warningAccepted;
   final DateTime savedAt;
 
   /// The topic ids to send to the API: "custom" for the resident's own words.
@@ -63,6 +67,7 @@ class PersistedDraft extends Equatable {
       senderName: json['senderName'] as String? ?? '',
       subject: json['subject'] as String? ?? '',
       body: json['body'] as String? ?? '',
+      warningAccepted: json['warningAccepted'] as bool? ?? false,
       savedAt: DateTime.parse(json['savedAt'] as String),
     );
   }
@@ -80,6 +85,7 @@ class PersistedDraft extends Equatable {
       'senderName': senderName,
       'subject': subject,
       'body': body,
+      'warningAccepted': warningAccepted,
       'savedAt': savedAt.toIso8601String(),
     };
   }
@@ -96,6 +102,7 @@ class PersistedDraft extends Equatable {
     senderName,
     subject,
     body,
+    warningAccepted,
     savedAt,
   ];
 }

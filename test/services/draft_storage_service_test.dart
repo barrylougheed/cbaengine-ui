@@ -63,6 +63,12 @@ void main() {
     expect(read.templateVariants, isEmpty);
   });
 
+  test('remembers that the resident kept a message they were warned about', () async {
+    await service.write(PersistedDraft(warningAccepted: true, savedAt: DateTime.utc(2026, 1, 1)));
+
+    expect((await service.read())!.warningAccepted, isTrue);
+  });
+
   test('a campaign draft is sent as the campaign id with the variant shown', () async {
     final draft = PersistedDraft(
       intent: MessageIntent.campaign,

@@ -68,6 +68,21 @@ class FakeApi {
   /// Makes composing a campaign's email fail, as if the campaign were no longer open.
   bool campaignComposeFails = false;
 
+  /// POST /messages/check: what the abuse check says. By default, that all is well.
+  Map<String, Object?> checkAnswer = {'outcome': 'ok', 'message': null, 'flagged': <String>[]};
+
+  /// Makes the abuse check fail, as if the connection had dropped.
+  bool checkFails = false;
+
+  /// Holds the abuse check's answer back until this completes.
+  Future<void>? checkWaitsFor;
+
+  /// POST /messages: every message is refused with this, so a test can see what
+  /// was asked for without a whole send.
+  String createRefusal = 'Refused.';
+
+  final List<Map<String, dynamic>> messageRequests = [];
+  final List<Map<String, dynamic>> checkRequests = [];
   final List<Map<String, dynamic>> composeRequests = [];
   final List<Map<String, dynamic>> campaignRequests = [];
 
@@ -106,6 +121,14 @@ class FakeApi {
           'body': [for (final id in ids) 'About $id.'].join('\n\n'),
           'footer': 'Started from a topic template.',
         });
+      case '/messages':
+        messageRequests.add(jsonDecode(request.body) as Map<String, dynamic>);
+        return json({'detail': createRefusal}, 400);
+      case '/messages/check':
+        checkRequests.add(jsonDecode(request.body) as Map<String, dynamic>);
+        if (checkWaitsFor != null) await checkWaitsFor;
+        if (checkFails) throw http.ClientException('offline');
+        return json(checkAnswer);
       case '/campaigns':
         if (campaignsFail) return json({'detail': 'down'}, 500);
         return json({'campaigns': campaigns});

@@ -34,6 +34,18 @@ class PrivacyScreen extends StatelessWidget {
       ],
     ),
     (
+      'Checking for abuse',
+      [
+        'When you finish writing, your message and your name are sent to our server, where an automatic '
+            'check looks for insults and threats. The check runs on our own server: it does not pass your '
+            'message to anyone else, and it does not store or log it.',
+        'If part of your message may be abusive, we show you which part, and you can change it or keep it. If '
+            'part of it reads as a threat of violence, you have to change it before you can send it. The check '
+            'can be wrong: to have a person look at it, email $privacyContactEmail. We count how often this '
+            'happens, but not who it happened to.',
+      ],
+    ),
+    (
       'What happens when you send a message',
       [
         'Your message is sent from your own email account to each councillor for the area you chose, '
@@ -84,8 +96,9 @@ class PrivacyScreen extends StatelessWidget {
       [
         'Sending your message: because you asked us to.',
         'Sensitive information in your message: your explicit consent.',
-        'Limiting each email address to one message a day, and measuring how councillors respond: our '
-            'legitimate interests in preventing abuse and in holding elected representatives to account.',
+        'Limiting each email address to one message a day, checking messages for abuse and threats, and '
+            'measuring how councillors respond: our legitimate interests in preventing abuse and in holding '
+            'elected representatives to account.',
       ],
     ),
     (

@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../providers/draft/draft_notifier.dart';
 import '../theme/app_theme.dart';
 import '../widgets/app_header.dart';
+import '../widgets/check_and_continue.dart';
 import '../widgets/email_editor.dart';
 import '../widgets/issue_choice_summary.dart';
 import '../widgets/step_page.dart';
@@ -31,10 +32,7 @@ class IssueEmailScreen extends ConsumerWidget {
       label: 'Write your message',
       // Outside the scrolling list, so Continue is always on screen however
       // long the draft is (a long message otherwise pushes it out of reach).
-      action: FilledButton(
-        onPressed: draft.isContentReady ? () => context.push('/council') : null,
-        child: const Text('Continue'),
-      ),
+      action: const CheckAndContinue(),
       children: [
         Text(
           'We write a first draft that asks each councillor what they are doing about it. You can change it.',
