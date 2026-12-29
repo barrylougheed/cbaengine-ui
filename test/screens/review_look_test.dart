@@ -61,14 +61,14 @@ void main() {
     expect(find.text('Independent'), findsOneWidget);
   });
 
-  testWidgets("shows each councillor's initial in an olive tint", (tester) async {
+  testWidgets("shows each councillor's initial in a green tint", (tester) async {
     await openApp(tester, api, prepare: reviewing, path: '/review');
 
     for (final (index, initial) in ['A', 'C'].indexed) {
       final disc = tester.widget<DecoratedBox>(find.byKey(Key('councillor-initial-$index')));
-      expect((disc.decoration as BoxDecoration).color, AppColors.softOlive);
+      expect((disc.decoration as BoxDecoration).color, AppColors.softGreen);
       final letter = find.descendant(of: find.byKey(Key('councillor-initial-$index')), matching: find.text(initial));
-      expect(tester.widget<Text>(letter).style?.color, AppColors.deepOlive);
+      expect(tester.widget<Text>(letter).style?.color, AppColors.primaryGreen);
     }
   });
 

@@ -12,8 +12,8 @@ shrunk:
     02_Sloth_Wordmark/CBA_SlothWordmark_Green.png -> sloth_wordmark_green.png (800 px wide)
     02_Sloth_Wordmark/CBA_SlothWordmark_Cream.png -> sloth_wordmark_cream.png
 
-Only green and cream are used: green on the white header, cream on the deep
-olive footer. (The brand folder also holds black and white versions and the
+Only green and cream are used: green on the white header, cream on the
+green footer. (The brand folder also holds black and white versions and the
 "CBA" wordmark and hand icon without the sloth; they are not needed yet.) The
 originals stay in the brand folder: this keeps the app's copies small, and can
 be run again if the artwork changes. Run `python tool/make_icons.py` afterwards

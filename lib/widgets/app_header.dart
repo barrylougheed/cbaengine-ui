@@ -5,10 +5,10 @@ import 'app_banner.dart';
 import 'content_width.dart';
 
 /// The top bar of every screen: white, with a hairline underneath, and the
-/// olive logo and the CBAEngine wordmark at the left (the link back to the
+/// green logo and the CBAEngine wordmark at the left (the link back to the
 /// start). It carries no other links: the privacy notice is linked from the
-/// footer only. White rather than a coloured band because the logo olive is a
-/// mid-tone that reads well on white but nearly vanishes on a dark olive.
+/// footer only. White rather than a coloured band because the logo is a dark
+/// green that reads well on white but nearly vanishes on the site's own green.
 ///
 /// Its content sits in the same centred column as the Home page, so on a wide
 /// screen the logo lines up with the page below instead of the window edge.

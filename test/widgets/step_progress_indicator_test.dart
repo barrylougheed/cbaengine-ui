@@ -42,9 +42,9 @@ void main() {
   testWidgets('fills the bars up to and including this step, and leaves the rest pale', (tester) async {
     await show(tester, step: 3);
 
-    expect(barColour(tester, 0), AppColors.deepOlive);
-    expect(barColour(tester, 1), AppColors.deepOlive);
-    expect(barColour(tester, 2), AppColors.deepOlive);
+    expect(barColour(tester, 0), AppColors.primaryGreen);
+    expect(barColour(tester, 1), AppColors.primaryGreen);
+    expect(barColour(tester, 2), AppColors.primaryGreen);
     expect(barColour(tester, 3), AppColors.hairline);
     expect(barColour(tester, 4), AppColors.hairline);
   });
@@ -63,10 +63,10 @@ void main() {
     expect(last.right, closeTo(row.right, 1)); // the bars reach both ends of the row
   });
 
-  testWidgets('puts the first step alone in olive', (tester) async {
+  testWidgets('puts the first step alone in green', (tester) async {
     await show(tester, step: 1);
 
-    expect(barColour(tester, 0), AppColors.deepOlive);
+    expect(barColour(tester, 0), AppColors.primaryGreen);
     expect(barColour(tester, 1), AppColors.hairline);
   });
 

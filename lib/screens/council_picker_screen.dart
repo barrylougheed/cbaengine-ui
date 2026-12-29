@@ -95,7 +95,7 @@ class _CouncilPickerScreenState extends ConsumerState<CouncilPickerScreen> {
                       padding: EdgeInsets.fromLTRB(gutter, 8, gutter, 0),
                       child: Card(
                         child: ListTile(
-                          leading: const Icon(Icons.place_outlined, color: AppColors.linkOlive),
+                          leading: const Icon(Icons.place_outlined, color: AppColors.primaryGreen),
                           title: const Text('Not sure? Find your area'),
                           subtitle: const Text('Enter your town, village or suburb'),
                           trailing: const Icon(Icons.chevron_right),

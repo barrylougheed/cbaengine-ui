@@ -8,7 +8,7 @@ import 'brand_tone.dart';
 /// tool/make_icons.py).
 ///
 /// [size] is its height; its width follows the artwork's shape. It is the
-/// brand green by default, for white; ask for [BrandTone.cream] on a deep olive
+/// brand green by default, for white; ask for [BrandTone.cream] on a deep green
 /// background.
 ///
 /// Decorative: the name beside it says what it is, so screen readers skip it.

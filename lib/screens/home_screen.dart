@@ -11,8 +11,8 @@ import '../widgets/footer_scroll.dart';
 
 /// The app's true root: reached before any specific flow starts.
 ///
-/// From the top it is a deep olive hero (the headline, the tagline and the
-/// three things you can do), a thin clay rule, the size of the service in large
+/// From the top it is a deep green hero (the headline, the tagline and the
+/// three things you can do), a thin bright green rule, the size of the service in large
 /// numbers (councillors, councils and areas), "How it works" in three steps, a
 /// tinted note saying what you need before you start, and the footer.
 ///
@@ -50,8 +50,8 @@ class HomeScreen extends ConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             _Hero(textTheme: textTheme),
-            // The one warm accent: a thin clay rule under the hero.
-            const SizedBox(height: 4, child: ColoredBox(color: AppColors.clay)),
+            // A thin bright rule under the hero.
+            const SizedBox(height: 4, child: ColoredBox(color: AppColors.brightGreen)),
             if (councillors > 0) _Stats(councillors: councillors, councils: councils.length, areas: areas),
             _HowItWorks(textTheme: textTheme),
             const _Notes(),
@@ -101,7 +101,7 @@ class _Responsive extends StatelessWidget {
   }
 }
 
-/// The deep olive band at the top: headline, tagline, and the three options.
+/// The deep green band at the top: headline, tagline, and the three options.
 class _Hero extends StatelessWidget {
   const _Hero({required this.textTheme});
 
@@ -113,9 +113,9 @@ class _Hero extends StatelessWidget {
     // be wider than the screen.
     final isPhone = MediaQuery.sizeOf(context).width < 600;
 
-    return ColoredBox(
+    return DecoratedBox(
       key: const Key('home-hero'),
-      color: AppColors.deepOlive,
+      decoration: const BoxDecoration(gradient: AppColors.bandGradient),
       child: ContentWidth(
         maxWidth: ContentWidth.wide,
         child: Padding(
@@ -130,14 +130,14 @@ class _Hero extends StatelessWidget {
               const SizedBox(height: 12),
               Text(
                 'Hold yourself accountable for holding power accountable.',
-                style: textTheme.titleMedium?.copyWith(color: AppColors.softOlive, fontStyle: FontStyle.italic),
+                style: textTheme.titleMedium?.copyWith(color: AppColors.softGreen, fontStyle: FontStyle.italic),
               ),
               SizedBox(height: isPhone ? 28 : 40),
               Text('What would you like to do?', style: textTheme.titleLarge?.copyWith(color: AppColors.white)),
               const SizedBox(height: 4),
               Text(
                 'Pick an option below to get started.',
-                style: textTheme.bodyMedium?.copyWith(color: AppColors.softOlive),
+                style: textTheme.bodyMedium?.copyWith(color: AppColors.softGreen),
               ),
               const SizedBox(height: 20),
               _Responsive(
@@ -233,7 +233,7 @@ class _Stat extends StatelessWidget {
       children: [
         Text(
           '$value',
-          style: textTheme.displaySmall?.copyWith(color: AppColors.deepOlive, fontWeight: FontWeight.w700),
+          style: textTheme.displaySmall?.copyWith(color: AppColors.primaryGreen, fontWeight: FontWeight.w700),
         ),
         const SizedBox(height: 4),
         Text(
@@ -311,9 +311,9 @@ class _Step extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // The number sits in a deep olive disc so it reads as a step marker.
+            // The number sits in a deep green disc so it reads as a step marker.
             DecoratedBox(
-              decoration: const BoxDecoration(shape: BoxShape.circle, color: AppColors.deepOlive),
+              decoration: const BoxDecoration(shape: BoxShape.circle, color: AppColors.primaryGreen),
               child: SizedBox(
                 width: 32,
                 height: 32,
@@ -381,7 +381,7 @@ class _Note extends StatelessWidget {
       children: [
         const Padding(
           padding: EdgeInsets.only(top: 2),
-          child: Icon(Icons.info_outline, size: 20, color: AppColors.linkOlive),
+          child: Icon(Icons.info_outline, size: 20, color: AppColors.primaryGreen),
         ),
         const SizedBox(width: 12),
         Expanded(child: Text(text)),

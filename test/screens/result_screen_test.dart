@@ -181,7 +181,7 @@ void main() {
     expect(find.text('Back to start'), findsOneWidget);
   });
 
-  testWidgets('a sent message is marked with a green-olive tick, in the app success colour', (tester) async {
+  testWidgets('a sent message is marked with a green-green tick, in the app success colour', (tester) async {
     await openResult(tester, messageJson(status: 'sent'));
 
     final tick = tester.widget<Icon>(find.byIcon(Icons.check_circle_outline));

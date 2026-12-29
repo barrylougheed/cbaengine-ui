@@ -126,7 +126,7 @@ class _StyleScreenState extends ConsumerState<StyleScreen> {
 }
 
 /// One style: a radio button, its name and what it sounds like. The whole card
-/// can be pressed, and the chosen one is outlined in deep olive.
+/// can be pressed, and the chosen one is outlined in deep green.
 class _StyleCard extends StatelessWidget {
   const _StyleCard({required this.style, required this.enabled});
 
@@ -142,10 +142,10 @@ class _StyleCard extends StatelessWidget {
     return Card(
       margin: const EdgeInsets.only(bottom: 12),
       clipBehavior: Clip.antiAlias,
-      color: selected ? AppColors.softOlive : AppColors.white,
+      color: selected ? AppColors.softGreen : AppColors.white,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(8),
-        side: BorderSide(color: selected ? AppColors.deepOlive : AppColors.hairline, width: selected ? 2 : 1),
+        side: BorderSide(color: selected ? AppColors.primaryGreen : AppColors.hairline, width: selected ? 2 : 1),
       ),
       child: InkWell(
         onTap: enabled ? () => registry?.onChanged(style.id) : null,

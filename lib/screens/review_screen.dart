@@ -47,7 +47,7 @@ class ReviewScreen extends ConsumerWidget {
       children: [
         Text(
           '${lea.name}, ${lea.council}',
-          style: textTheme.labelLarge?.copyWith(color: AppColors.linkOlive, fontWeight: FontWeight.w700),
+          style: textTheme.labelLarge?.copyWith(color: AppColors.primaryGreen, fontWeight: FontWeight.w700),
         ),
         const SizedBox(height: 2),
         Text(switch (draft.intent) {
@@ -146,7 +146,7 @@ class ReviewScreen extends ConsumerWidget {
   }
 }
 
-/// A councillor's initial in a soft olive disc: the avatar beside their name.
+/// A councillor's initial in a soft green disc: the avatar beside their name.
 class _Initial extends StatelessWidget {
   const _Initial({required this.index, required this.name});
 
@@ -157,7 +157,7 @@ class _Initial extends StatelessWidget {
   Widget build(BuildContext context) {
     return DecoratedBox(
       key: Key('councillor-initial-$index'),
-      decoration: const BoxDecoration(shape: BoxShape.circle, color: AppColors.softOlive),
+      decoration: const BoxDecoration(shape: BoxShape.circle, color: AppColors.softGreen),
       child: SizedBox(
         width: 40,
         height: 40,
@@ -165,7 +165,7 @@ class _Initial extends StatelessWidget {
           child: Text(
             name.isNotEmpty ? name[0].toUpperCase() : '?',
             style: Theme.of(context).textTheme.titleMedium
-                ?.copyWith(color: AppColors.deepOlive, fontWeight: FontWeight.w700),
+                ?.copyWith(color: AppColors.primaryGreen, fontWeight: FontWeight.w700),
           ),
         ),
       ),

@@ -19,10 +19,11 @@ The email comes first, and the area after it, because the text never names the a
 of email, one per email: about **issues**, in the resident's **own words**, or for a **campaign**.
 
 - **Everything up to Review is wired to the live backend** (`GET /topics`, `POST /topics/compose`,
-  `GET /campaigns`, `POST /campaigns/{id}/compose`, `GET /councils`, `GET /councils/{id}/leas`) via
+  `GET /campaigns`, `POST /campaigns/{id}/compose`, `GET /councils`, `GET /councils/{id}/leas`,
+  `POST /places/search`) via
   Riverpod — real issues, campaigns, councils and areas, and real recipient names and parties on
   Review (never an email address — that stays server-side until a draft actually exists).
-- The **home screen** opens with a deep olive hero (the headline "Email your local councillors in minutes" and
+- The **home screen** opens with a green gradient hero (the headline "Email your local councillors in minutes" and
   the tagline) holding three cards: **Craft an email**, **Campaigns**, and a disabled **Create a campaign
   link** marked "Coming soon" (Feature 3, not built yet). Under it, in large numerals, how many councillors,
   councils and local areas can be written to (left out if the councils cannot be loaded), then **How it
@@ -96,19 +97,19 @@ of email, one per email: about **issues**, in the resident's **own words**, or f
 ## Look and feel
 
 One **light** theme, whatever the device is set to (`themeMode: ThemeMode.light`, no dark theme), built
-around the logo's olive. All of it is in `lib/theme/app_theme.dart` (`AppColors`, `buildAppTheme()`), and
+around a vibrant emerald green. All of it is in `lib/theme/app_theme.dart` (`AppColors`, `buildAppTheme()`), and
 every text colour in it is held to WCAG AA contrast (4.5 : 1) by `test/theme/app_theme_test.dart`, so a
 palette change that makes text hard to read fails a test.
 
 | Colour | Hex | Used for |
 |---|---|---|
-| Brand green / cream | `#2C3F33` / `#F6F3E9` | the logos: green on white (the header), cream on deep olive (the footer). They are the brand's own colours, darker than the olive the theme is built on |
-| Logo olive | `#748264` | the colour the placeholder logo had (`AppColors.logoOlive`). The real logo is the brand green above, so nothing draws this any more |
-| Deep olive | `#3F4B37` | the hero, footer, buttons, the stepper |
-| Link olive | `#5A6A4C` | links and small icons on white |
-| Soft olive / mist | `#E7ECE0` / `#F4F6F0` | tinted discs, chips and panels |
-| Clay | `#A8502F` | the one accent: a thin rule under the Home hero |
-| Ink / muted | `#20261B` / `#5A6152` | text |
+| Brand green / cream | `#2C3F33` / `#F6F3E9` | the logos: green on white (the header), cream on the green gradient (the footer). The artwork's own colours |
+| Primary green | `#047857` | buttons, links, icons, the stepper, the light end of the hero and footer gradient |
+| Deep green | `#064E3B` | the dark end of that gradient |
+| Bright green | `#34D399` | graphics only: a thin rule under the Home hero |
+| Soft green / mist | `#D1FAE5` / `#F2FBF6` | tinted discs, chips and panels |
+| Clay | `#A8502F` | warnings (the Reconnect icon) |
+| Ink / muted | `#10231B` / `#4B5F55` | text |
 
 Layout: every screen's content sits in a centred column (720px for the steps, forms and the privacy
 notice; 1040px for Home, the header and the footer) instead of stretching across a wide window, and shrinks to
@@ -123,7 +124,7 @@ the screen with a 16px margin on a phone. The pieces are in `lib/widgets/`:
   (`StepProgressIndicator`: Write, Council, Area, Review, Send), a scrolling column, and a button bar that
   stays on screen however long the message is.
 - `ChoiceCard`: the big outlined cards on Home and "Craft an email".
-- `AppFooter`: the olive foot of every screen, with the cream sloth wordmark (`BrandWordmark`), the independence
+- `AppFooter`: the green foot of every screen, with the cream sloth wordmark (`BrandWordmark`), the independence
   statement and the link to the privacy notice (the privacy notice itself leaves the link out).
 - `FooterScroll`: a scrolling page that ends with the footer. The footer follows the content, and when the
   content is short it sits at the foot of the window instead of floating half way up it; `centered: true` puts a
@@ -133,14 +134,14 @@ the screen with a 16px margin on a phone. The pieces are in `lib/widgets/`:
   reach. On the council and area lists the footer is at the end of the list, under a search box and heading that
   stay put; a screen that only shows a blank frame while the router sends the visitor elsewhere has none.
 
-Review sets the email out as a letter, then who it goes to (each councillor's initial in an olive disc, with
+Review sets the email out as a letter, then who it goes to (each councillor's initial in a green disc, with
 their party), then the consent notice.
 
 ### Logo
 
 The brand logos (the sloth icon, a sloth curled into a "C", and the sloth wordmark, "CBA" with the sloth as the
 C) are in `assets/brand/`, in two colours each: `sloth_icon_green.png` and `sloth_wordmark_green.png` for white,
-`sloth_icon_cream.png` and `sloth_wordmark_cream.png` for the deep olive. They are drawn in two places:
+`sloth_icon_cream.png` and `sloth_wordmark_cream.png` for the green gradient. They are drawn in two places:
 
 - `LogoMark` (`lib/widgets/logo_mark.dart`): the sloth icon in the header, 40px tall, beside the name.
 - `BrandWordmark` (`lib/widgets/brand_wordmark.dart`): the wordmark in the footer, in cream.

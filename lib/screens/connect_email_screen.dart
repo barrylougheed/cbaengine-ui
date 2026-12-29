@@ -163,10 +163,7 @@ class _ConnectEmailScreenState extends ConsumerState<ConnectEmailScreen> {
           ? const [Padding(padding: EdgeInsets.only(top: 64), child: LoadingView())]
           : [
               if (_error != null) ...[ErrorBanner(message: _error!), const SizedBox(height: 16)],
-              Text(
-                'Connect the email account you want to send from.',
-                style: Theme.of(context).textTheme.titleLarge,
-              ),
+              Text('Connect the email account you want to send from.', style: Theme.of(context).textTheme.titleLarge),
               const SizedBox(height: 16),
               const _WhatYouAreAgreeingTo(),
             ],
@@ -223,11 +220,7 @@ class _WhatYouAreAgreeingTo extends StatelessWidget {
             ),
             _point(context, Icons.send_outlined, 'Your message is sent as soon as you connect.'),
             _point(context, Icons.mark_email_read_outlined, 'You get a copy, and any replies come to your inbox.'),
-            _point(
-              context,
-              Icons.info_outline,
-              'Works with Google (Gmail) and Microsoft (Outlook, Hotmail) accounts.',
-            ),
+            _point(context, Icons.info_outline, 'Works with Google (Gmail) and Microsoft (Outlook, Hotmail) accounts.'),
           ],
         ),
       ),
@@ -240,7 +233,7 @@ class _WhatYouAreAgreeingTo extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(icon, size: 20, color: AppColors.linkOlive),
+          Icon(icon, size: 20, color: AppColors.primaryGreen),
           const SizedBox(width: 12),
           Expanded(child: Text(text)),
         ],

@@ -4,7 +4,7 @@
     "start_url": ".",
     "display": "standalone",
     "background_color": "#FFFFFF",
-    "theme_color": "#3F4B37",
+    "theme_color": "#047857",
     "description": "Email your local councillors in minutes: pick the issues you care about or write your own message, choose your area, and send it from your own email account.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,

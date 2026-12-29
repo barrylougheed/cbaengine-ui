@@ -5,7 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 /// The sloth wordmark ("CBA", the C drawn as the sloth): a roomy version of the
 /// brand for places with space, such as the footer. Green on white, cream on a
-/// deep olive band.
+/// deep green band.
 void main() {
   Future<void> show(WidgetTester tester, Widget wordmark) => tester.pumpWidget(
     MaterialApp(
@@ -19,7 +19,7 @@ void main() {
     expect(find.image(const AssetImage('assets/brand/sloth_wordmark_green.png')), findsOneWidget);
   });
 
-  testWidgets('can be the cream one, for a deep olive background', (tester) async {
+  testWidgets('can be the cream one, for a deep green background', (tester) async {
     await show(tester, const BrandWordmark(tone: BrandTone.cream));
 
     expect(find.image(const AssetImage('assets/brand/sloth_wordmark_cream.png')), findsOneWidget);

@@ -6,7 +6,7 @@ import 'brand_tone.dart';
 import 'brand_wordmark.dart';
 import 'content_width.dart';
 
-/// The foot of every screen: a deep olive band with the sloth wordmark, that
+/// The foot of every screen: a green gradient band with the sloth wordmark, that
 /// says plainly, as contactyourtd.ie does, that this is an independent service,
 /// and links the privacy notice. Screens get it by scrolling to the end of the
 /// page (see FooterScroll).
@@ -21,12 +21,13 @@ class AppFooter extends StatelessWidget {
   /// Whether to link the privacy notice. The notice itself leaves it out
   /// rather than link to the page you are reading.
   final bool showPrivacyLink;
+
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
 
-    return ColoredBox(
-      color: AppColors.deepOlive,
+    return DecoratedBox(
+      decoration: const BoxDecoration(gradient: AppColors.bandGradient),
       child: ContentWidth(
         maxWidth: ContentWidth.wide,
         child: Padding(
@@ -37,14 +38,14 @@ class AppFooter extends StatelessWidget {
             spacing: 16,
             runSpacing: 12,
             children: [
-              // The wordmark, in cream so it reads on the deep olive, over the statement.
+              // The wordmark, in cream so it reads on the green, over the statement.
               Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const BrandWordmark(height: 44, tone: BrandTone.cream),
                   const SizedBox(height: 12),
-                  Text(independence, style: textTheme.bodySmall?.copyWith(color: AppColors.softOlive)),
+                  Text(independence, style: textTheme.bodySmall?.copyWith(color: AppColors.softGreen)),
                 ],
               ),
               if (showPrivacyLink)

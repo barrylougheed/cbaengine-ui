@@ -6,7 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 /// The brand logos bundled with the app (see tool/make_brand_assets.py): the
 /// sloth icon and the sloth wordmark, each in the brand green (for white) and
-/// cream (for the deep olive footer).
+/// cream (for the deep green footer).
 void main() {
   /// The colour that most of a logo's visible pixels are, as 0xRRGGBB.
   Future<({int width, int height, int colour, int visible})> look(WidgetTester tester, String asset) async {

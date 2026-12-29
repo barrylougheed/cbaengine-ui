@@ -8,7 +8,7 @@ import 'logo_mark.dart';
 /// The app's persistent brand mark — top-left on every screen, the same
 /// place most web services (Gmail, GitHub, Notion, ...) put a logo that
 /// doubles as the link back to the start, rather than a separate icon
-/// tucked in the corner. It is the left of AppHeader: the olive logo mark
+/// tucked in the corner. It is the left of AppHeader: the green logo mark
 /// and the CBAEngine wordmark.
 ///
 /// Consistency principle: identical on every screen, including the

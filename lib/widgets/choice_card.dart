@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
 
-/// A big, outlined card for one of a few choices: an icon in a soft olive disc,
+/// A big, outlined card for one of a few choices: an icon in a soft green disc,
 /// a title and a line of explanation, and an arrow. Used for the three things
 /// you can do on Home and the two ways of writing an email.
 ///
@@ -67,7 +67,7 @@ class ChoiceCard extends StatelessWidget {
                     if (badge != null)
                       Chip(label: Text(badge!), visualDensity: VisualDensity.compact)
                     else if (enabled)
-                      const Icon(Icons.arrow_forward, color: AppColors.linkOlive),
+                      const Icon(Icons.arrow_forward, color: AppColors.primaryGreen),
                   ],
                 ),
               ),
@@ -89,7 +89,7 @@ class ChoiceCard extends StatelessWidget {
   }
 }
 
-/// A round soft-olive disc holding a link-olive icon; grey when unavailable.
+/// A round soft-green disc holding a link-green icon; grey when unavailable.
 class _IconDisc extends StatelessWidget {
   const _IconDisc({required this.icon, required this.enabled});
 
@@ -99,10 +99,10 @@ class _IconDisc extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return DecoratedBox(
-      decoration: BoxDecoration(shape: BoxShape.circle, color: enabled ? AppColors.softOlive : AppColors.hairline),
+      decoration: BoxDecoration(shape: BoxShape.circle, color: enabled ? AppColors.softGreen : AppColors.hairline),
       child: Padding(
         padding: const EdgeInsets.all(10),
-        child: Icon(icon, size: 24, color: enabled ? AppColors.linkOlive : AppColors.mutedText),
+        child: Icon(icon, size: 24, color: enabled ? AppColors.primaryGreen : AppColors.mutedText),
       ),
     );
   }

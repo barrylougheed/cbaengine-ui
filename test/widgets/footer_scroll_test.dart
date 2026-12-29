@@ -11,7 +11,7 @@ void main() {
   const windowHeight = 800.0;
 
   /// Puts [body] in a window [width] wide and 800 high (the footer is a deep
-  /// olive band that uses the app theme).
+  /// green band that uses the app theme).
   Future<void> show(WidgetTester tester, Widget body, {double width = 900}) async {
     tester.view.physicalSize = Size(width, windowHeight);
     tester.view.devicePixelRatio = 1.0;

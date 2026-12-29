@@ -57,7 +57,7 @@ class StepProgressIndicator extends StatelessWidget {
   }
 }
 
-/// One stage: a bar (deep olive once reached, pale before) and its name
+/// One stage: a bar (deep green once reached, pale before) and its name
 /// underneath, in bold for the stage you are on.
 class _Stage extends StatelessWidget {
   const _Stage({required this.index, required this.isDone, required this.isCurrent});
@@ -81,7 +81,7 @@ class _Stage extends StatelessWidget {
           child: SizedBox(
             width: double.infinity,
             height: 4,
-            child: ColoredBox(key: Key('step-bar-$index'), color: isDone ? AppColors.deepOlive : AppColors.hairline),
+            child: ColoredBox(key: Key('step-bar-$index'), color: isDone ? AppColors.primaryGreen : AppColors.hairline),
           ),
         ),
         const SizedBox(height: 6),
@@ -91,7 +91,7 @@ class _Stage extends StatelessWidget {
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: textTheme.labelMedium?.copyWith(
-              color: isCurrent ? AppColors.deepOlive : AppColors.mutedText,
+              color: isCurrent ? AppColors.primaryGreen : AppColors.mutedText,
               fontWeight: isCurrent ? FontWeight.w700 : FontWeight.w500,
             ),
           ),

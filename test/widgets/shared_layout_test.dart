@@ -154,7 +154,7 @@ void main() {
       expect(size.width / size.height, closeTo(416 / 384, 0.02)); // the artwork's shape, not squashed
     });
 
-    testWidgets('can be the cream one, for a deep olive background', (tester) async {
+    testWidgets('can be the cream one, for a deep green background', (tester) async {
       await show(tester, const LogoMark(tone: BrandTone.cream));
 
       expect(find.image(const AssetImage('assets/brand/sloth_icon_cream.png')), findsOneWidget);
@@ -168,7 +168,7 @@ void main() {
   });
 
   group('AppFooter', () {
-    testWidgets('is a deep olive band with the independence statement and a privacy link', (tester) async {
+    testWidgets('is a deep green band with the independence statement and a privacy link', (tester) async {
       setViewport(tester, 900);
       await tester.pumpWidget(
         MaterialApp(
@@ -179,10 +179,10 @@ void main() {
 
       expect(find.text('An independent service, not affiliated with the Government of Ireland.'), findsOneWidget);
       expect(find.text('Privacy notice'), findsOneWidget);
-      final band = tester.widget<ColoredBox>(
-        find.descendant(of: find.byType(AppFooter), matching: find.byType(ColoredBox)).first,
+      final band = tester.widget<DecoratedBox>(
+        find.descendant(of: find.byType(AppFooter), matching: find.byType(DecoratedBox)).first,
       );
-      expect(band.color, AppColors.deepOlive);
+      expect((band.decoration as BoxDecoration).gradient, AppColors.bandGradient);
     });
 
     testWidgets('can leave out the privacy link, for the privacy notice itself', (tester) async {
@@ -198,7 +198,7 @@ void main() {
       expect(find.text('Privacy notice'), findsNothing);
     });
 
-    testWidgets('carries the cream sloth wordmark, which reads on the deep olive', (tester) async {
+    testWidgets('carries the cream sloth wordmark, which reads on the deep green', (tester) async {
       setViewport(tester, 900);
       await tester.pumpWidget(
         MaterialApp(

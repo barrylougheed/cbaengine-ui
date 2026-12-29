@@ -24,14 +24,14 @@ void main() {
       await tester.pumpAndSettle();
     }
 
-    testWidgets('opens with a headline and the tagline, in a deep olive hero', (tester) async {
+    testWidgets('opens with a headline and the tagline, in a deep green hero', (tester) async {
       await openApp(tester, api);
 
       expect(find.text('Email your local councillors in minutes'), findsOneWidget);
       expect(find.text('Hold yourself accountable for holding power accountable.'), findsOneWidget);
       expect(find.text('What would you like to do?'), findsOneWidget);
-      final hero = tester.widget<ColoredBox>(find.byKey(const Key('home-hero')));
-      expect(hero.color, AppColors.deepOlive);
+      final hero = tester.widget<DecoratedBox>(find.byKey(const Key('home-hero')));
+      expect((hero.decoration as BoxDecoration).gradient, AppColors.bandGradient);
     });
 
     testWidgets('offers crafting an email and campaigns, and shows the campaign link as coming soon', (tester) async {

@@ -7,7 +7,7 @@ import 'brand_tone.dart';
 /// [LogoMark] beside the name.
 ///
 /// [height] is its height; its width follows the artwork's shape. Green on
-/// white by default, [BrandTone.cream] on a deep olive background.
+/// white by default, [BrandTone.cream] on a deep green background.
 ///
 /// Announced to screen readers as "CBA", the name the picture spells.
 class BrandWordmark extends StatelessWidget {

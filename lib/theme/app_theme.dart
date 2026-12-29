@@ -1,48 +1,52 @@
 import 'package:flutter/material.dart';
 
-/// The palette, built around the logo's olive. Every text-on-background pair
-/// below is checked to be readable (WCAG AA, 4.5:1) by
-/// test/theme/app_theme_test.dart, so a later tweak cannot quietly break it.
-///
-/// The logo olive is a mid-tone: white on it is only 4.1:1, and on the deep
-/// olive it nearly disappears (2.25:1). So it is used only as a graphic (the
-/// logo, decorative marks), on white. Text and buttons use the darker olives.
+/// The palette, a vibrant emerald green. Every text-on-background pair below is
+/// checked to be readable (WCAG AA, 4.5:1) by test/theme/app_theme_test.dart,
+/// so a later tweak cannot quietly break it.
 abstract final class AppColors {
-  /// The logo colour (#748264). Graphics only, never small text.
-  static const logoOlive = Color(0xFF748264);
+  /// Buttons, links, icons, stepper, and the light end of the hero and footer
+  /// gradient. White on it is 5.5:1.
+  static const primaryGreen = Color(0xFF047857);
 
-  /// Hero band, buttons, footer, stepper. White on it is 9.2:1.
-  static const deepOlive = Color(0xFF3F4B37);
+  /// The dark end of the hero and footer gradient.
+  static const deepGreen = Color(0xFF064E3B);
 
-  /// Links and icons on white or the mist tint. 5.8:1 on white.
-  static const linkOlive = Color(0xFF5A6A4C);
+  /// Graphics only, never text: the thin rule under the hero.
+  static const brightGreen = Color(0xFF34D399);
 
-  /// A pale olive tint for chips, selected rows and the hero's sub-line.
-  static const softOlive = Color(0xFFE7ECE0);
+  /// A pale green tint for chips, selected rows and the hero's sub-line.
+  static const softGreen = Color(0xFFD1FAE5);
 
   /// The page tint for quiet bands (the stat strip, callouts).
-  static const mist = Color(0xFFF4F6F0);
+  static const mist = Color(0xFFF2FBF6);
+
+  /// The hero and the footer.
+  static const bandGradient = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [deepGreen, primaryGreen],
+  );
 
   /// Card borders and dividers.
-  static const hairline = Color(0xFFD5DBCB);
+  static const hairline = Color(0xFFD3E8DD);
 
-  /// A firmer olive-grey for the borders of form fields (3:1 on white, as
+  /// A firmer green-grey for the borders of form fields (3:1 on white, as
   /// the standard asks of controls).
-  static const fieldBorder = Color(0xFF7C8574);
+  static const fieldBorder = Color(0xFF6B8578);
 
   /// Text.
-  static const ink = Color(0xFF20261B);
+  static const ink = Color(0xFF10231B);
 
   /// Secondary text. 6.4:1 on white.
-  static const mutedText = Color(0xFF5A6152);
+  static const mutedText = Color(0xFF4B5F55);
 
-  /// The one warm accent: the thin rule under the hero, small badges.
+  /// The one warm accent: small badges and warnings.
   static const clay = Color(0xFFA8502F);
 
-  /// Errors stay red on purpose: olive must never read as "fine".
+  /// Errors stay red on purpose: green must never read as "fine".
   static const error = Color(0xFFB3261E);
 
-  /// An olive-leaning green for "your message was sent".
+  /// The green for "your message was sent".
   static const success = Color(0xFF2F7A4A);
 
   static const white = Color(0xFFFFFFFF);
@@ -52,22 +56,22 @@ abstract final class AppColors {
 /// runtime — see the note there.
 const _fontFamily = 'Inter';
 
-/// Corners are small and uniform (8px): cards, buttons and fields all share it.
-const _radius = 8.0;
+/// Corners are small and uniform (12px): cards, buttons and fields all share it.
+const _radius = 12.0;
 
-/// CBAEngine's single branding seam: one light theme, olive. There is no dark
+/// CBAEngine's single branding seam: one light theme, green. There is no dark
 /// theme (the app is light whatever the device is set to).
 ThemeData buildAppTheme() {
   const colorScheme = ColorScheme(
     brightness: Brightness.light,
-    primary: AppColors.deepOlive,
+    primary: AppColors.primaryGreen,
     onPrimary: AppColors.white,
-    primaryContainer: AppColors.softOlive,
-    onPrimaryContainer: AppColors.deepOlive,
-    secondary: AppColors.linkOlive,
+    primaryContainer: AppColors.softGreen,
+    onPrimaryContainer: AppColors.primaryGreen,
+    secondary: AppColors.primaryGreen,
     onSecondary: AppColors.white,
-    secondaryContainer: AppColors.softOlive,
-    onSecondaryContainer: AppColors.deepOlive,
+    secondaryContainer: AppColors.softGreen,
+    onSecondaryContainer: AppColors.primaryGreen,
     tertiary: AppColors.clay,
     onTertiary: AppColors.white,
     tertiaryContainer: Color(0xFFF6E3DA),
@@ -82,15 +86,15 @@ ThemeData buildAppTheme() {
     surfaceContainerLowest: AppColors.white,
     surfaceContainerLow: AppColors.mist,
     surfaceContainer: AppColors.mist,
-    surfaceContainerHigh: Color(0xFFEAEEE4),
-    surfaceContainerHighest: Color(0xFFE4E9DC),
+    surfaceContainerHigh: Color(0xFFE6F6EE),
+    surfaceContainerHighest: Color(0xFFDCF1E6),
     outline: AppColors.fieldBorder,
     outlineVariant: AppColors.hairline,
     shadow: Colors.black,
     scrim: Colors.black,
     inverseSurface: AppColors.ink,
     onInverseSurface: AppColors.white,
-    inversePrimary: AppColors.softOlive,
+    inversePrimary: AppColors.softGreen,
     surfaceTint: Colors.transparent,
   );
 
@@ -131,7 +135,7 @@ ThemeData buildAppTheme() {
     ),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
-        backgroundColor: AppColors.deepOlive,
+        backgroundColor: AppColors.primaryGreen,
         foregroundColor: AppColors.white,
         minimumSize: const Size.fromHeight(48),
         shape: shape,
@@ -140,16 +144,16 @@ ThemeData buildAppTheme() {
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
-        foregroundColor: AppColors.deepOlive,
+        foregroundColor: AppColors.primaryGreen,
         minimumSize: const Size.fromHeight(48),
-        side: const BorderSide(color: AppColors.deepOlive),
+        side: const BorderSide(color: AppColors.primaryGreen),
         shape: shape,
         textStyle: const TextStyle(fontFamily: _fontFamily, fontWeight: FontWeight.w600, fontSize: 16),
       ),
     ),
     textButtonTheme: TextButtonThemeData(
       style: TextButton.styleFrom(
-        foregroundColor: AppColors.linkOlive,
+        foregroundColor: AppColors.primaryGreen,
         shape: shape,
         textStyle: const TextStyle(fontFamily: _fontFamily, fontWeight: FontWeight.w600, fontSize: 15),
       ),
@@ -167,7 +171,7 @@ ThemeData buildAppTheme() {
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(_radius),
-        borderSide: const BorderSide(color: AppColors.deepOlive, width: 2),
+        borderSide: const BorderSide(color: AppColors.primaryGreen, width: 2),
       ),
       errorBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(_radius),
@@ -194,15 +198,15 @@ ThemeData buildAppTheme() {
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
     ),
     chipTheme: ChipThemeData(
-      backgroundColor: AppColors.softOlive,
-      labelStyle: textTheme.labelMedium?.copyWith(color: AppColors.deepOlive),
+      backgroundColor: AppColors.softGreen,
+      labelStyle: textTheme.labelMedium?.copyWith(color: AppColors.primaryGreen),
       side: BorderSide.none,
       shape: const StadiumBorder(),
     ),
     checkboxTheme: CheckboxThemeData(
       side: const BorderSide(color: AppColors.fieldBorder, width: 1.5),
       fillColor: WidgetStateProperty.resolveWith(
-        (states) => states.contains(WidgetState.selected) ? AppColors.deepOlive : null,
+        (states) => states.contains(WidgetState.selected) ? AppColors.primaryGreen : null,
       ),
     ),
     dialogTheme: DialogThemeData(
@@ -212,8 +216,8 @@ ThemeData buildAppTheme() {
     ),
     dividerTheme: const DividerThemeData(color: AppColors.hairline, space: 24),
     progressIndicatorTheme: const ProgressIndicatorThemeData(
-      color: AppColors.deepOlive,
-      linearTrackColor: AppColors.softOlive,
+      color: AppColors.primaryGreen,
+      linearTrackColor: AppColors.softGreen,
     ),
   );
 }
